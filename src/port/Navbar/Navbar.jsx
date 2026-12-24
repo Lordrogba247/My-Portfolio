@@ -26,15 +26,30 @@ export default function Navbar() {
         return () => window.removeEventListener("keydown", onKey);
     }, []);
 
+    // Lock background scroll while the mobile menu is open
+    useEffect(() => {
+        if (!menuOpen) return;
+        const html = document.documentElement;
+        const { body } = document;
+        const prevHtmlOverflow = html.style.overflow;
+        const prevBodyOverflow = body.style.overflow;
+        html.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+        return () => {
+            html.style.overflow = prevHtmlOverflow;
+            body.style.overflow = prevBodyOverflow;
+        };
+    }, [menuOpen]);
+
     const scrollTo = (id) => {
+        setMenuOpen(false); // close menu (and release scroll lock) first
         const el = document.getElementById(id);
-        if (el) el.scrollIntoView({ behavior: "smooth" });
-        setMenuOpen(false); // close menu after clicking a link
+        if (el) requestAnimationFrame(() => el.scrollIntoView({ behavior: "smooth" }));
     };
 
     return (
-        <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-            <button type="button" className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
+        <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""} ${menuOpen ? "navbar--menu-open" : ""}`}>
+            <button type="button" className="navbar-logo" onClick={() => { setMenuOpen(false); window.scrollTo({ top: 0, behavior: "smooth" }); }} aria-label="Back to top">
                 <span className="logo-bracket">&lt;</span>
                 <span className="logo-name"> CodeWithRogba </span>
                 <span className="logo-bracket">/&gt;</span>
