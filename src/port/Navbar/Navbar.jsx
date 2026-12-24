@@ -15,8 +15,15 @@ export default function Navbar() {
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
-        window.addEventListener("scroll", onScroll);
+        window.addEventListener("scroll", onScroll, { passive: true });
+        onScroll();
         return () => window.removeEventListener("scroll", onScroll);
+    }, []);
+
+    useEffect(() => {
+        const onKey = (e) => { if (e.key === "Escape") setMenuOpen(false); };
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
     }, []);
 
     const scrollTo = (id) => {
@@ -27,11 +34,11 @@ export default function Navbar() {
 
     return (
         <nav className={`navbar ${scrolled ? "navbar--scrolled" : ""}`}>
-            <div className="navbar-logo">
+            <button type="button" className="navbar-logo" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top">
                 <span className="logo-bracket">&lt;</span>
                 <span className="logo-name"> CodeWithRogba </span>
                 <span className="logo-bracket">/&gt;</span>
-            </div>
+            </button>
 
             {/* Desktop links */}
             <ul className="navbar-links">
@@ -55,6 +62,7 @@ export default function Navbar() {
                 onClick={() => setMenuOpen((o) => !o)}
                 aria-label="Toggle menu"
                 aria-expanded={menuOpen}
+                aria-controls="mobile-menu"
             >
                 <span />
                 <span />
@@ -62,7 +70,7 @@ export default function Navbar() {
             </button>
 
             {/* Mobile dropdown menu */}
-            <div className={`mobile-menu ${menuOpen ? "open" : ""}`}>
+            <div id="mobile-menu" className={`mobile-menu ${menuOpen ? "open" : ""}`}>
                 <ul>
                     {NAV_LINKS.map((l) => (
                         <li key={l.label}>

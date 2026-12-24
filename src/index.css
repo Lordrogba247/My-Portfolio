@@ -1,0 +1,156 @@
+/* CodeWithRogba brand theme: warm brown + orange, cream text.
+   Matches the LinkedIn banner and profile picture identity. */
+:root {
+  --brand-bg-deep: #180d06;
+  --brand-bg: #1c1109;
+  --brand-bg-raise: #2a1a0e;
+  --brand-brown: #3a2413;
+  --brand-orange: #f5821f;
+  --brand-orange-deep: #d96c14;
+  --brand-amber: #e8a13c;
+  --brand-cream: #f7ead9;
+  --brand-cream-soft: #f9efe0;
+  --brand-text-mid: #d3b28f;
+  --brand-text-lo: #a98a68;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--brand-bg-deep);
+}
+
+body {
+  background: var(--brand-bg-deep);
+  color: var(--brand-cream);
+  font-family: "Montserrat", system-ui, sans-serif;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--brand-orange);
+  color: #1c1109;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand-orange);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Skills marquee */
+.skills-marquee {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  padding: 22px 0;
+  border-top: 1px solid rgba(245, 130, 31, 0.18);
+  border-bottom: 1px solid rgba(245, 130, 31, 0.18);
+  background: rgba(28, 17, 9, 0.55);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.skills-marquee-track {
+  display: flex;
+  gap: 14px;
+  width: max-content;
+  animation: marqueeScroll 30s linear infinite;
+}
+
+.skills-marquee:hover .skills-marquee-track {
+  animation-play-state: paused;
+}
+
+.skills-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--brand-text-mid);
+}
+
+.skills-marquee-item::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--brand-orange);
+  box-shadow: 0 0 10px rgba(245, 130, 31, 0.8);
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Card lift and tilt (tilt transform is set from JS on fine pointers) */
+body .proj-card,
+body .do-card,
+body .t-card {
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  will-change: transform;
+}
+
+body .proj-card--visible:hover,
+body .do-card--visible:hover,
+body .t-card--visible:hover {
+  border-color: rgba(245, 130, 31, 0.45);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(245, 130, 31, 0.12);
+}
+
+/* Button shine sweep */
+body .btn-primary,
+body .btn-cta,
+body .contact-btn-primary,
+body .form-submit,
+body .proj-live-btn {
+  position: relative;
+  overflow: hidden;
+}
+
+body .btn-primary::after,
+body .btn-cta::after,
+body .contact-btn-primary::after,
+body .form-submit::after,
+body .proj-live-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
+  pointer-events: none;
+}
+
+body .btn-primary:hover::after,
+body .btn-cta:hover::after,
+body .contact-btn-primary:hover::after,
+body .form-submit:hover::after,
+body .proj-live-btn:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .skills-marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+}

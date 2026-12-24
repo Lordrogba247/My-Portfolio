@@ -27,15 +27,15 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(0, 178, 200, 0.08);
-  border: 1px solid rgba(0, 200, 220, 0.15);
+  background: rgba(245, 130, 31, 0.08);
+  border: 1px solid rgba(245, 130, 31, 0.15);
   border-radius: 999px;
   padding: 7px 16px;
   font-family: "Montserrat", sans-serif;
   font-size: 0.67rem;
   font-weight: 600;
   letter-spacing: 0.15em;
-  color: #7a99ab;
+  color: #d3b28f;
   width: fit-content;
 }
 
@@ -43,8 +43,8 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #00d4e0;
-  box-shadow: 0 0 7px #00d4e0;
+  background: #f5821f;
+  box-shadow: 0 0 7px #f5821f;
   animation: cPulse 2s infinite;
 }
 
@@ -73,7 +73,7 @@
   font-family: "Montserrat", sans-serif;
   font-size: 0.92rem;
   font-weight: 400;
-  color: #5a7a8a;
+  color: #bd9a73;
   line-height: 1.78;
   max-width: 400px;
 }
@@ -87,7 +87,7 @@
 }
 
 .contact-btn-primary {
-  background: #00d4e0;
+  background: #f5821f;
   color: #000;
   font-family: "Montserrat", sans-serif;
   font-size: 0.88rem;
@@ -98,30 +98,30 @@
   transition:
     transform 0.2s,
     box-shadow 0.2s;
-  box-shadow: 0 0 20px rgba(0, 212, 224, 0.28);
+  box-shadow: 0 0 20px rgba(245, 130, 31, 0.28);
 }
 .contact-btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 32px rgba(0, 212, 224, 0.5);
+  box-shadow: 0 0 32px rgba(245, 130, 31, 0.5);
 }
 
 .contact-btn-ghost {
   background: transparent;
-  color: #00d4e0;
+  color: #f5821f;
   font-family: "Montserrat", sans-serif;
   font-size: 0.88rem;
   font-weight: 600;
   padding: 12px 24px;
   border-radius: 999px;
-  border: 1.5px solid rgba(0, 200, 220, 0.4);
+  border: 1.5px solid rgba(245, 130, 31, 0.4);
   text-decoration: none;
   transition:
     background 0.2s,
     border-color 0.2s;
 }
 .contact-btn-ghost:hover {
-  background: rgba(0, 200, 220, 0.08);
-  border-color: #00d4e0;
+  background: rgba(245, 130, 31, 0.08);
+  border-color: #f5821f;
 }
 
 /* Social icons */
@@ -134,12 +134,12 @@
   width: 42px;
   height: 42px;
   border-radius: 50%;
-  background: rgba(3, 22, 36, 0.85);
-  border: 1px solid rgba(0, 200, 220, 0.15);
+  background: rgba(28, 17, 9, 0.85);
+  border: 1px solid rgba(245, 130, 31, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #5a7a8a;
+  color: #bd9a73;
   text-decoration: none;
   transition:
     color 0.2s,
@@ -148,17 +148,17 @@
     transform 0.2s;
 }
 .contact-social-btn:hover {
-  color: #00d4e0;
-  border-color: rgba(0, 200, 220, 0.4);
-  background: rgba(0, 200, 220, 0.08);
+  color: #f5821f;
+  border-color: rgba(245, 130, 31, 0.4);
+  background: rgba(245, 130, 31, 0.08);
   transform: translateY(-3px);
 }
 
 /* ── Form wrap ── */
 .contact-form-wrap {
   flex: 1.1;
-  background: rgba(3, 22, 36, 0.82);
-  border: 1px solid rgba(0, 200, 220, 0.1);
+  background: rgba(28, 17, 9, 0.82);
+  border: 1px solid rgba(245, 130, 31, 0.1);
   border-radius: 20px;
   padding: 36px 32px;
   backdrop-filter: blur(14px);
@@ -191,7 +191,7 @@
   font-size: 0.6rem;
   font-weight: 600;
   letter-spacing: 0.13em;
-  color: #3e6070;
+  color: #a98a68;
   text-transform: uppercase;
 }
 
@@ -200,9 +200,9 @@
   font-family: "Montserrat", sans-serif;
   font-size: 0.88rem;
   font-weight: 400;
-  color: #e8f0f5;
-  background: rgba(1, 14, 26, 0.7);
-  border: 1px solid rgba(0, 200, 220, 0.1);
+  color: #f7ead9;
+  background: rgba(28, 17, 9, 0.7);
+  border: 1px solid rgba(245, 130, 31, 0.1);
   border-radius: 10px;
   padding: 13px 16px;
   outline: none;
@@ -215,13 +215,13 @@
 
 .form-input::placeholder,
 .form-textarea::placeholder {
-  color: #2e4a5a;
+  color: #6e5238;
 }
 
 .form-input:focus,
 .form-textarea:focus {
-  border-color: rgba(0, 200, 220, 0.35);
-  box-shadow: 0 0 0 3px rgba(0, 212, 224, 0.07);
+  border-color: rgba(245, 130, 31, 0.35);
+  box-shadow: 0 0 0 3px rgba(245, 130, 31, 0.07);
 }
 
 /* Submit button */
@@ -229,9 +229,9 @@
   font-family: "Montserrat", sans-serif;
   font-size: 0.9rem;
   font-weight: 700;
-  color: #00d4e0;
-  background: rgba(0, 200, 220, 0.08);
-  border: 1.5px solid rgba(0, 200, 220, 0.3);
+  color: #f5821f;
+  background: rgba(245, 130, 31, 0.08);
+  border: 1.5px solid rgba(245, 130, 31, 0.3);
   border-radius: 10px;
   padding: 15px;
   cursor: pointer;
@@ -243,8 +243,8 @@
   width: 100%;
 }
 .form-submit:hover:not(:disabled) {
-  background: rgba(0, 200, 220, 0.15);
-  border-color: #00d4e0;
+  background: rgba(245, 130, 31, 0.15);
+  border-color: #f5821f;
   transform: translateY(-1px);
 }
 .form-submit--loading {
@@ -262,9 +262,9 @@
   border-radius: 8px;
 }
 .form-result--success {
-  color: #00d4e0;
-  background: rgba(0, 212, 224, 0.07);
-  border: 1px solid rgba(0, 212, 224, 0.18);
+  color: #f5821f;
+  background: rgba(245, 130, 31, 0.07);
+  border: 1px solid rgba(245, 130, 31, 0.18);
 }
 .form-result--error {
   color: #ff6b6b;
@@ -383,3 +383,6 @@
     height: 36px;
   }
 }
+
+.form-honeypot { display: none; }
+button.contact-btn-primary { font: inherit; cursor: pointer; border: none; }

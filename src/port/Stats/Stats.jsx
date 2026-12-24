@@ -13,6 +13,8 @@ function useCountUp(target, duration = 1800, start = false) {
 
     useEffect(() => {
         if (!start) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        let rafId;
         let startTime = null;
         const step = (timestamp) => {
             if (!startTime) startTime = timestamp;
@@ -20,9 +22,10 @@ function useCountUp(target, duration = 1800, start = false) {
             // Ease out cubic
             const eased = 1 - Math.pow(1 - progress, 3);
             setCount(Math.floor(eased * target));
-            if (progress < 1) requestAnimationFrame(step);
+            if (progress < 1) rafId = requestAnimationFrame(step);
         };
-        requestAnimationFrame(step);
+        rafId = requestAnimationFrame(step);
+        return () => cancelAnimationFrame(rafId);
     }, [start, target, duration]);
 
     return count;
@@ -35,8 +38,10 @@ function StatItem({ stat, animate }) {
         animate && stat.countUp
     );
 
+    const reduced = typeof window !== "undefined" &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const display = stat.countUp
-        ? `${count}${stat.suffix}`
+        ? `${reduced && animate ? stat.value : count}${stat.suffix}`
         : `${stat.value}${stat.suffix}`;
 
     return (

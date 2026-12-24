@@ -5,8 +5,8 @@
   z-index: 10;
   width: 100%;
   background: transparent;
-  border-top: 1px solid rgba(0, 200, 220, 0.08);
-  border-bottom: 1px solid rgba(0, 200, 220, 0.08);
+  border-top: 1px solid rgba(245, 130, 31, 0.08);
+  border-bottom: 1px solid rgba(245, 130, 31, 0.08);
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
   padding: 36px 0;
@@ -68,13 +68,13 @@
   font-family: "Montserrat", sans-serif;
   font-size: clamp(2rem, 4vw, 2.8rem);
   font-weight: 800;
-  color: #00d4e0;
+  color: #f5821f;
   letter-spacing: -0.01em;
   line-height: 1;
   /* Teal text glow */
   text-shadow:
-    0 0 12px rgba(0, 212, 224, 0.55),
-    0 0 28px rgba(0, 212, 224, 0.25);
+    0 0 12px rgba(245, 130, 31, 0.55),
+    0 0 28px rgba(245, 130, 31, 0.25);
   /* Smooth number changes */
   font-variant-numeric: tabular-nums;
   min-width: 3ch;
@@ -86,7 +86,7 @@
   font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.16em;
-  color: #4a6a7a;
+  color: #8a6a4c;
   text-transform: uppercase;
   text-align: center;
 }
@@ -98,8 +98,8 @@
   background: linear-gradient(
     to bottom,
     transparent,
-    rgba(0, 200, 220, 0.22) 30%,
-    rgba(0, 200, 220, 0.22) 70%,
+    rgba(245, 130, 31, 0.22) 30%,
+    rgba(245, 130, 31, 0.22) 70%,
     transparent
   );
   flex-shrink: 0;
@@ -149,8 +149,8 @@
     background: linear-gradient(
       to right,
       transparent,
-      rgba(0, 200, 220, 0.22) 30%,
-      rgba(0, 200, 220, 0.22) 70%,
+      rgba(245, 130, 31, 0.22) 30%,
+      rgba(245, 130, 31, 0.22) 70%,
       transparent
     );
     margin: 16px auto;

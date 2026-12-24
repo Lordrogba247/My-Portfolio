@@ -11,7 +11,7 @@
   justify-content: space-between;
   padding: 22px 56px;
   font-family: "Montserrat", sans-serif;
-  color: #eaf2f6;
+  color: #f9efe0;
 
   /* Default: transparent */
   background: transparent;
@@ -29,8 +29,8 @@
 
 /* Scrolled state — frosted glass */
 .navbar--scrolled {
-  background: rgba(1, 12, 26, 0.82);
-  border-bottom: 1px solid rgba(0, 200, 220, 0.1);
+  background: rgba(28, 17, 9, 0.82);
+  border-bottom: 1px solid rgba(245, 130, 31, 0.1);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   padding: 14px 56px;
@@ -45,7 +45,7 @@
 }
 
 .logo-bracket {
-  color: #00d4e0;
+  color: #f5821f;
 }
 
 /* ── Links ── */
@@ -63,19 +63,19 @@
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.02em;
-  color: #7a99ab;
+  color: #d3b28f;
   cursor: pointer;
   transition: color 0.2s;
 }
 .nav-link-btn:hover {
-  color: #eaf2f6;
+  color: #f9efe0;
 }
 
 /* ── CTA ── */
 .btn-cta {
   background: transparent;
-  border: 1.5px solid #00d4e0;
-  color: #00d4e0;
+  border: 1.5px solid #f5821f;
+  color: #f5821f;
   padding: 10px 22px;
   border-radius: 999px;
   font-family: "Montserrat", sans-serif;
@@ -88,7 +88,7 @@
     color 0.22s;
 }
 .btn-cta:hover {
-  background: #00d4e0;
+  background: #f5821f;
   color: #000;
 }
 
@@ -108,7 +108,7 @@
   display: block;
   width: 24px;
   height: 2px;
-  background: #eaf2f6;
+  background: #f9efe0;
   border-radius: 2px;
   transition:
     transform 0.3s,
@@ -149,7 +149,7 @@
   display: flex;
   flex-direction: column;
   padding: 12px 0 4px;
-  border-top: 1px solid rgba(0, 212, 224, 0.1);
+  border-top: 1px solid rgba(245, 130, 31, 0.1);
 }
 .mobile-menu ul li {
   border-bottom: 1px solid rgba(255, 255, 255, 0.04);
@@ -164,7 +164,7 @@
     padding-left 0.2s;
 }
 .mobile-menu ul li .nav-link-btn:hover {
-  color: #eaf2f6;
+  color: #f9efe0;
   padding-left: 12px;
 }
 .mobile-menu .btn-cta {
@@ -224,3 +224,5 @@
     align-self: stretch;
   }
 }
+
+button.navbar-logo { background: none; border: none; cursor: pointer; font: inherit; }

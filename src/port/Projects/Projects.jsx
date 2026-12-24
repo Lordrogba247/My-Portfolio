@@ -14,17 +14,26 @@ const FILTERS = ["All", "Website", "Design"];
 
 const PROJECTS = [
     {
+        title: "Adeyemi & Hart LLP: Law Firm Website",
+        desc: "A premium law firm website built with React and plain CSS, pairing elegant serif typography with rich animations and real photography in a fully responsive, polished finish.",
+        url: "https://law-firm-demo-five.vercel.app",
+        tags: ["React", "CSS", "Vite"],
+        category: "Website",
+        type: "dev",
+        liveUrl: "https://law-firm-demo-five.vercel.app",
+    },
+    {
         title: "Heroes College & Primary School",
         desc: "A fully responsive school landing site built for a Nigerian institution with campuses in Kwara State — covering admissions, about, and policy pages with smooth React Router navigation and a polished, professional finish.",
-        url: " https://heroes-school.vercel.app",
+        url: "https://heroes-school.vercel.app",
         tags: ["React", "React Router", "CSS"],
         category: "Website",
         type: "dev",
-        liveUrl: " https://heroes-school.vercel.app",
+        liveUrl: "https://heroes-school.vercel.app",
     },
     {
         title: "XNO: Restaurant, Lounge & Events Website",
-        desc: "A clean, fully responsive medical platform built from scratch — designed to present healthcare services with clarity, trust, and a professional finish.",
+        desc: "A clean, fully responsive website for a restaurant, lounge and events venue, designed to showcase the menu, the space and upcoming events with a premium, inviting finish.",
         url: "https://xnotoronto.ca",
         tags: ["React", "JavaScript", "CSS"],
         category: "Website",
@@ -108,7 +117,7 @@ const PROJECTS = [
         type: "design",
     },
     {
-        title: " Anettcom Technologies Academy — Tech Learning Poster",
+        title: "Anettcom Technologies Academy — Tech Learning Poster",
         desc: "A striking promotional poster for a tech training academy, built around a human-meets-AI handshake visual to symbolize the shift from learner to tech professional — paired with bold typography and a clean, high-contrast blue palette for strong brand presence.",
         image: shake,
         tags: ["Poster Design", "Branding"],
@@ -117,7 +126,7 @@ const PROJECTS = [
     },
     {
         title: "PENWorld Web Services",
-        desc: "Print-ready promotional artwork combining typography and imagery for maximum visual impact — replace with your real project description.",
+        desc: "Promotional artwork for PENWorld Web Services, advertising clean, mobile-friendly websites and school portals with bold typography and a clear call to action for businesses and schools.",
         image: penWorld,
         tags: ["Flyer Design", "Web Promo"],
         category: "Design",
@@ -197,11 +206,27 @@ function ProjectCard({ project, index, onImageClick }) {
 
     const isDesign = project.type === "design";
 
+    // Gentle tilt toward the pointer on fine-pointer devices.
+    const onTilt = (e) => {
+        const el = cardRef.current;
+        if (!el || !window.matchMedia("(pointer: fine)").matches) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        el.style.transform = `perspective(900px) rotateX(${(-y * 5).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg) translateY(-6px)`;
+    };
+    const onTiltEnd = () => {
+        if (cardRef.current) cardRef.current.style.transform = "";
+    };
+
     return (
         <div
             className={`proj-card ${visible ? "proj-card--visible" : ""}`}
             style={{ animationDelay: `${index * 0.13}s` }}
             ref={cardRef}
+            onMouseMove={onTilt}
+            onMouseLeave={onTiltEnd}
         >
             {/* Type badge — shows at a glance whether this is Dev or Design work */}
             <div className={`proj-type-badge ${isDesign ? "proj-type-badge--design" : "proj-type-badge--dev"}`}>
@@ -226,6 +251,10 @@ function ProjectCard({ project, index, onImageClick }) {
                                     onLoad={() => setLoaded(true)}
                                     onError={() => setErrored(true)}
                                     onClick={() => onImageClick(project.image, project.title)}
+                                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageClick(project.image, project.title); } }}
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label={`View ${project.title} full size`}
                                     loading="lazy"
                                 />
                             </>
@@ -265,6 +294,7 @@ function ProjectCard({ project, index, onImageClick }) {
                                     onError={() => setErrored(true)}
                                     loading="lazy"
                                     sandbox="allow-scripts allow-same-origin"
+                                    referrerPolicy="no-referrer"
                                 />
                             </>
                         ) : (
@@ -359,6 +389,7 @@ export default function Projects() {
                         <button
                             key={f}
                             className={`filter-btn ${active === f ? "filter-btn--active" : ""}`}
+                            aria-pressed={active === f}
                             onClick={() => setActive(f)}
                         >
                             {f}
@@ -380,7 +411,7 @@ export default function Projects() {
 
             {/* ── Lightbox: click a design image to view it full size ── */}
             {lightbox && (
-                <div className="lightbox-overlay" onClick={() => setLightbox(null)}>
+                <div className="lightbox-overlay" role="dialog" aria-modal="true" aria-label={lightbox.title} onClick={() => setLightbox(null)}>
                     <button
                         className="lightbox-close"
                         onClick={() => setLightbox(null)}

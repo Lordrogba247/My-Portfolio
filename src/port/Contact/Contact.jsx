@@ -42,18 +42,22 @@ export default function Contact() {
         const formData = new FormData(event.target);
         formData.append("access_key", "66323cb7-4f63-46a4-a14f-29a9afdaf9db");
 
-        const response = await fetch("https://api.web3forms.com/submit", {
-            method: "POST",
-            body: formData,
-        });
-        const data = await response.json();
-        setLoading(false);
-
-        if (data.success) {
-            setResult("success");
-            event.target.reset();
-        } else {
+        try {
+            const response = await fetch("https://api.web3forms.com/submit", {
+                method: "POST",
+                body: formData,
+            });
+            const data = await response.json();
+            if (data.success) {
+                setResult("success");
+                event.target.reset();
+            } else {
+                setResult("error");
+            }
+        } catch {
             setResult("error");
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -77,12 +81,13 @@ export default function Contact() {
                     </p>
 
                     <div className="contact-actions">
-                        <a
+                        <button
+                            type="button"
                             className="contact-btn-primary"
-
+                            onClick={() => document.getElementById("contact-name")?.focus()}
                         >
                             Start a Project →
-                        </a>
+                        </button>
                         <a
                             className="contact-btn-ghost"
                             href={`https://wa.me/2348165011479?text=Hi%20Rogba%2C%20I%20found%20you%20through%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.%20Please%20let%20me%20know%20how%20we%20can%20connect`}
@@ -112,23 +117,28 @@ export default function Contact() {
                 {/* ── Right — Form ── */}
                 <div className="contact-form-wrap">
                     <form className="contact-form" onSubmit={onSubmit}>
+                        <input type="checkbox" name="botcheck" className="form-honeypot" tabIndex={-1} autoComplete="off" aria-hidden="true" />
                         <div className="form-row">
                             <div className="form-group">
-                                <label className="form-label">NAME</label>
+                                <label className="form-label" htmlFor="contact-name">NAME</label>
                                 <input
                                     className="form-input"
                                     type="text"
+                                    id="contact-name"
                                     name="name"
+                                    autoComplete="name"
                                     placeholder="John Doe"
                                     required
                                 />
                             </div>
                             <div className="form-group">
-                                <label className="form-label">EMAIL</label>
+                                <label className="form-label" htmlFor="contact-email">EMAIL</label>
                                 <input
                                     className="form-input"
                                     type="email"
+                                    id="contact-email"
                                     name="email"
+                                    autoComplete="email"
                                     placeholder="john@example.com"
                                     required
                                 />
@@ -136,19 +146,21 @@ export default function Contact() {
                         </div>
 
                         <div className="form-group">
-                            <label className="form-label">SUBJECT</label>
+                            <label className="form-label" htmlFor="contact-subject">SUBJECT</label>
                             <input
                                 className="form-input"
                                 type="text"
-                                name="subject"
+                                id="contact-subject"
+                                    name="subject"
                                 placeholder="Project Inquiry"
                             />
                         </div>
 
                         <div className="form-group">
-                            <label className="form-label">MESSAGE</label>
+                            <label className="form-label" htmlFor="contact-message">MESSAGE</label>
                             <textarea
                                 className="form-textarea"
+                                id="contact-message"
                                 name="message"
                                 placeholder="Tell me about your project..."
                                 rows={5}
@@ -165,12 +177,12 @@ export default function Contact() {
                         </button>
 
                         {result === "success" && (
-                            <p className="form-result form-result--success">
+                            <p className="form-result form-result--success" role="status">
                                 ✓ Message sent successfully! I'll get back to you soon.
                             </p>
                         )}
                         {result === "error" && (
-                            <p className="form-result form-result--error">
+                            <p className="form-result form-result--error" role="alert">
                                 ✕ Something went wrong. Please try again.
                             </p>
                         )}
