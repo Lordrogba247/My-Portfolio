@@ -33,6 +33,30 @@ function SkillsMarquee() {
 function App() {
   const canvasRef = useRef(null)
 
+  // Smooth scroll reveals for sections without their own observer.
+  // Classes are added from JS only, so content is never hidden without it.
+  useEffect(() => {
+    const targets = document.querySelectorAll(
+      '.stats-section, .do-section, .work-section, .t-section, .contact-section, .footer'
+    )
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('reveal-in')
+            observer.unobserve(entry.target)
+          }
+        })
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
+    )
+    targets.forEach((el) => {
+      el.classList.add('reveal-init')
+      observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
+
   useEffect(() => {
     const canvas = canvasRef.current
     const ctx = canvas.getContext('2d')

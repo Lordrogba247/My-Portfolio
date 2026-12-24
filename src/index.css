@@ -16,6 +16,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* anchored sections land below the fixed bar */
   background: var(--brand-bg-deep);
 }
 
@@ -54,7 +55,7 @@ body {
   display: flex;
   gap: 14px;
   width: max-content;
-  animation: marqueeScroll 30s linear infinite;
+  animation: marqueeScroll 38s linear infinite;
 }
 
 .skills-marquee:hover .skills-marquee-track {
@@ -91,7 +92,7 @@ body {
 body .proj-card,
 body .do-card,
 body .t-card {
-  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.45s ease, box-shadow 0.45s ease;
   will-change: transform;
 }
 
@@ -134,17 +135,55 @@ body .proj-live-btn:hover::after {
   transform: translateX(120%);
 }
 
+/* ── Smooth section reveals (classes added by App observer) ── */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(38px);
+  transition:
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-init.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Stats count-up entrance waits until the strip scrolls into view */
+.stats-section.reveal-init .stat-item { animation-play-state: paused; }
+.stats-section.reveal-in .stat-item { animation-play-state: running; }
+
+/* Staggered card entrances within each grid */
+.projects-grid .proj-card--visible:nth-child(2),
+.do-grid .do-card--visible:nth-child(2),
+.t-grid .t-card--visible:nth-child(2) { animation-delay: 0.08s; }
+.projects-grid .proj-card--visible:nth-child(3),
+.do-grid .do-card--visible:nth-child(3),
+.t-grid .t-card--visible:nth-child(3) { animation-delay: 0.16s; }
+.projects-grid .proj-card--visible:nth-child(4),
+.do-grid .do-card--visible:nth-child(4),
+.t-grid .t-card--visible:nth-child(4) { animation-delay: 0.24s; }
+.projects-grid .proj-card--visible:nth-child(5),
+.do-grid .do-card--visible:nth-child(5) { animation-delay: 0.32s; }
+.projects-grid .proj-card--visible:nth-child(6),
+.do-grid .do-card--visible:nth-child(6) { animation-delay: 0.4s; }
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
+  /* Keep short, gentle fades so nothing pops in sharply; remove
+     travel, looping and parallax-style motion. */
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
+    animation-duration: 0.3s !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    transition-duration: 0.25s !important;
+  }
+
+  .reveal-init {
+    transform: none;
   }
 
   .skills-marquee-track {

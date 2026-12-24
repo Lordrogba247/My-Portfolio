@@ -17,14 +17,14 @@
   background: transparent;
   border-bottom: 1px solid transparent;
   transition:
-    background 0.3s,
-    border-color 0.3s,
-    padding 0.3s,
-    backdrop-filter 0.3s;
+    background 0.45s ease,
+    border-color 0.45s ease,
+    padding 0.45s ease,
+    backdrop-filter 0.45s ease;
 
-  /* Safety guard against horizontal scroll */
+  /* No overflow clipping here: it would trap the absolute mobile
+     menu panel. Horizontal overflow is clipped on body instead. */
   max-width: 100vw;
-  overflow-x: hidden;
 }
 
 /* Scrolled state — frosted glass */
@@ -70,7 +70,7 @@
   letter-spacing: 0.02em;
   color: #d3b28f;
   cursor: pointer;
-  transition: color 0.2s;
+  transition: color 0.35s ease;
 }
 .nav-link-btn:hover {
   color: #f9efe0;
@@ -89,8 +89,9 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background 0.22s,
-    color 0.22s;
+    background 0.4s ease,
+    color 0.4s ease,
+    transform 0.4s ease;
 }
 .btn-cta:hover {
   background: #f5821f;
@@ -116,8 +117,8 @@
   background: #f9efe0;
   border-radius: 2px;
   transition:
-    transform 0.3s,
-    opacity 0.3s;
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.35s ease;
   transform-origin: center;
 }
 /* Animate to ✕ */
@@ -140,24 +141,51 @@
   -webkit-backdrop-filter: none;
 }
 
-/* ── Mobile Menu ── */
+/* ── Mobile Menu ──
+   Full-screen solid panel under the bar, revealed with a smooth
+   clip-path slide + fade (no instant height jump). */
 .mobile-menu {
   display: none;
   flex-direction: column;
-  width: 100%;
-  overflow: hidden;
-  max-height: 0;
-  opacity: 0;
-  background: #180d06;
-  transition:
-    max-height 0.35s ease,
-    opacity 0.3s ease;
-}
-.mobile-menu.open {
-  max-height: calc(100dvh - 60px);
-  opacity: 1;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: calc(100dvh - 62px);
+  padding: 0 22px 32px;
   overflow-y: auto;
   overscroll-behavior: contain;
+  background: #180d06;
+  opacity: 0;
+  visibility: hidden;
+  clip-path: inset(0 0 100% 0);
+  transition:
+    clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0s linear 0.55s;
+}
+.mobile-menu.open {
+  opacity: 1;
+  visibility: visible;
+  clip-path: inset(0 0 0% 0);
+  transition:
+    clip-path 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s ease,
+    visibility 0s;
+}
+/* Links cascade in gently once the panel starts opening */
+.mobile-menu.open ul li,
+.mobile-menu.open .btn-cta {
+  animation: menuItemIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.mobile-menu.open ul li:nth-child(2) { animation-delay: 0.05s; }
+.mobile-menu.open ul li:nth-child(3) { animation-delay: 0.1s; }
+.mobile-menu.open ul li:nth-child(4) { animation-delay: 0.15s; }
+.mobile-menu.open ul li:nth-child(5) { animation-delay: 0.2s; }
+.mobile-menu.open .btn-cta { animation-delay: 0.26s; }
+@keyframes menuItemIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .mobile-menu ul {
   list-style: none;
@@ -177,8 +205,8 @@
   font-weight: 600;
   color: #f7ead9;
   transition:
-    color 0.2s,
-    padding-left 0.2s;
+    color 0.35s ease,
+    padding-left 0.35s ease;
 }
 .mobile-menu ul li .nav-link-btn:hover {
   color: #f9efe0;
@@ -220,19 +248,7 @@
     display: flex; /* show burger */
   }
   .mobile-menu {
-    display: flex; /* enable mobile menu (hidden via max-height) */
-    flex: 1 1 100%; /* force full-width wrap under the row */
-  }
-  /* Open menu covers the full screen on solid deep brown, above hero/canvas */
-  .navbar--menu-open {
-    height: 100dvh;
-    align-content: flex-start;
-    overflow-y: auto;
-    overscroll-behavior: contain;
-  }
-  .navbar--menu-open .mobile-menu.open {
-    max-height: none;
-    overflow-y: visible;
+    display: flex; /* panel itself is absolute; hidden via clip-path */
   }
 }
 

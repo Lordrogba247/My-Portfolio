@@ -11,8 +11,8 @@
   opacity: 0;
   transform: translateY(50px);
   transition:
-    opacity 0.7s ease,
-    transform 0.7s ease;
+    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .projects-section--visible {
@@ -101,8 +101,8 @@
   padding: 8px 20px;
   cursor: pointer;
   transition:
-    color 0.2s,
-    background 0.2s;
+    color 0.35s ease,
+    background 0.35s ease;
   letter-spacing: 0.02em;
 }
 
@@ -138,7 +138,7 @@
 
 /* Step 1 — run the reveal keyframe */
 .proj-card--visible {
-  animation: cardReveal 0.6s ease forwards;
+  animation: cardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes cardReveal {
@@ -155,9 +155,9 @@
   transform: translateY(-4px);
   opacity: 1;
   transition:
-    border-color 0.3s,
-    box-shadow 0.3s,
-    transform 0.3s;
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.45s ease;
 }
 
 /* ── Type badge (Dev / Design) ── */
@@ -317,7 +317,7 @@
 
 .proj-design-img--clickable {
   cursor: zoom-in;
-  transition: filter 0.25s;
+  transition: filter 0.4s ease;
 }
 
 .proj-design-img--clickable:hover {
@@ -340,7 +340,7 @@
   align-items: center;
   justify-content: center;
   padding: 40px;
-  animation: lightboxFadeIn 0.2s ease;
+  animation: lightboxFadeIn 0.4s cubic-bezier(0.22, 1, 0.36, 1);
   cursor: zoom-out;
   /* No scroll chaining or touch scrolling behind the open image */
   overscroll-behavior: contain;
@@ -370,17 +370,17 @@
   cursor: default;
   user-select: none;
   -webkit-user-select: none;
-  animation: lightboxImgIn 0.25s ease;
+  animation: lightboxImgIn 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes lightboxImgIn {
   from {
     opacity: 0;
-    transform: scale(0.96);
+    transform: scale(0.94) translateY(14px);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: scale(1) translateY(0);
   }
 }
 
@@ -401,8 +401,8 @@
   align-items: center;
   justify-content: center;
   transition:
-    background 0.2s,
-    border-color 0.2s;
+    background 0.35s ease,
+    border-color 0.35s ease;
 }
 
 .lightbox-close:hover {
@@ -485,9 +485,9 @@
   width: fit-content;
   letter-spacing: 0.02em;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
+    background 0.35s ease,
+    border-color 0.35s ease,
+    transform 0.35s ease;
 }
 
 .proj-live-btn:hover {

@@ -96,8 +96,8 @@
   border-radius: 999px;
   text-decoration: none;
   transition:
-    transform 0.2s,
-    box-shadow 0.2s;
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
   box-shadow: 0 0 20px rgba(245, 130, 31, 0.28);
 }
 .contact-btn-primary:hover {
@@ -116,8 +116,8 @@
   border: 1.5px solid rgba(245, 130, 31, 0.4);
   text-decoration: none;
   transition:
-    background 0.2s,
-    border-color 0.2s;
+    background 0.4s ease,
+    border-color 0.4s ease;
 }
 .contact-btn-ghost:hover {
   background: rgba(245, 130, 31, 0.08);
@@ -142,10 +142,10 @@
   color: #bd9a73;
   text-decoration: none;
   transition:
-    color 0.2s,
-    border-color 0.2s,
-    background 0.2s,
-    transform 0.2s;
+    color 0.4s ease,
+    border-color 0.4s ease,
+    background 0.4s ease,
+    transform 0.4s ease;
 }
 .contact-social-btn:hover {
   color: #f5821f;
@@ -207,8 +207,8 @@
   padding: 13px 16px;
   outline: none;
   transition:
-    border-color 0.2s,
-    box-shadow 0.2s;
+    border-color 0.4s ease,
+    box-shadow 0.4s ease;
   resize: none;
   width: 100%;
 }
@@ -237,9 +237,9 @@
   cursor: pointer;
   letter-spacing: 0.02em;
   transition:
-    background 0.2s,
-    border-color 0.2s,
-    transform 0.2s;
+    background 0.4s ease,
+    border-color 0.4s ease,
+    transform 0.4s ease;
   width: 100%;
 }
 .form-submit:hover:not(:disabled) {

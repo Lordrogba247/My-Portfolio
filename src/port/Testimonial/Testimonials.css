@@ -84,9 +84,9 @@
   transform: translateY(28px);
   backdrop-filter: blur(10px);
   transition:
-    border-color 0.3s,
-    box-shadow 0.3s,
-    transform 0.25s;
+    border-color 0.45s ease,
+    box-shadow 0.45s ease,
+    transform 0.4s ease;
   overflow: hidden;
 }
 
@@ -108,7 +108,7 @@
 }
 
 .t-card--visible {
-  animation: tCardReveal 0.6s ease forwards;
+  animation: tCardReveal 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 @keyframes tCardReveal {
