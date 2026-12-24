@@ -20,10 +20,10 @@ const TESTIMONIALS = [
     },
     {
         quote:
-            "Aderogba built us a storefront that genuinely feels premium,the product filtering is smooth, the transitions are clean, and everything just works the way it should. Customers used to get stuck or drop off partway through browsing before, but that friction is gone now. He also took the time to understand what we actually needed rather than just handing over a generic template, and delivered everything on schedule without us having to chase him. It's the kind of dependable, detail-oriented work that makes a real difference to how customers experience the brand.",
-        name: "Dr. Emeka Obi",
-        role: "DIRECTOR, Printivo STUDIOS",
-        initial: "E",
+            "Aderogba built us a website that finally matches the quality of our craftsmanship. The gallery presents our custom pieces beautifully, enquiries are easier for clients to send, and the whole site feels premium on both phone and desktop. He understood our brand quickly, communicated clearly throughout, and delivered on schedule. We would gladly work with him again.",
+        name: "Mrs. Marisol Endo",
+        role: "Founder & Lead Joiner, Fenwick & Oak",
+        initial: "ME",
         stars: 5,
     },
 ];
