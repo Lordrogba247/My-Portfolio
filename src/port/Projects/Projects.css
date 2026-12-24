@@ -324,19 +324,27 @@
   filter: brightness(1.08);
 }
 
-/* ── Lightbox (full-size image viewer) ── */
+/* ── Lightbox (full-size image viewer) ──
+   Rendered in a portal on <body> (see Projects.jsx), so this fixed
+   overlay is anchored to the viewport, above the navbar (z-index 100)
+   and background canvas, and is not trapped by the section transform. */
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  z-index: 1000;
-  background: rgba(28, 17, 9, 0.92);
-  backdrop-filter: blur(6px);
+  z-index: 9999;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  background: rgba(12, 6, 2, 0.95);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px;
   animation: lightboxFadeIn 0.2s ease;
   cursor: zoom-out;
+  /* No scroll chaining or touch scrolling behind the open image */
+  overscroll-behavior: contain;
+  touch-action: none;
 }
 
 @keyframes lightboxFadeIn {
@@ -349,20 +357,40 @@
 }
 
 .lightbox-img {
-  max-width: 90vw;
-  max-height: 88vh;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 92vw;
+  max-height: 86vh;
+  max-height: 86dvh;
   object-fit: contain;
+  opacity: 1;
   border-radius: 10px;
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
   cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+  animation: lightboxImgIn 0.25s ease;
+}
+
+@keyframes lightboxImgIn {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
 
 .lightbox-close {
   position: absolute;
-  top: 22px;
-  right: 28px;
-  width: 42px;
-  height: 42px;
+  z-index: 1;
+  top: max(22px, env(safe-area-inset-top));
+  right: max(28px, env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   border: 1px solid rgba(245, 130, 31, 0.3);
   background: rgba(28, 17, 9, 0.8);
@@ -520,14 +548,14 @@
     transform: scale(0.32);
   }
   .lightbox-overlay {
-    padding: 20px;
+    padding: 16px;
   }
   .lightbox-close {
-    top: 14px;
-    right: 14px;
-    width: 36px;
-    height: 36px;
-    font-size: 0.95rem;
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    width: 44px;
+    height: 44px;
+    font-size: 1rem;
   }
 }
 

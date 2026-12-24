@@ -1,4 +1,5 @@
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { createPortal } from "react-dom";
 import "./Projects.css";
 import posDesign from "../../assets/design-project-1.jpg";
 import shake from "../../assets/design-project-2.png";
@@ -332,20 +333,91 @@ function ProjectCard({ project, index, onImageClick }) {
     );
 }
 
+function Lightbox({ image, title, onClose }) {
+    const closeRef = useRef(null);
+
+    // Lock background scroll while open, handle Escape / Tab, and
+    // restore scroll + focus when closed or unmounted.
+    useEffect(() => {
+        const { documentElement: html, body } = document;
+        const previouslyFocused = document.activeElement;
+        const prev = {
+            htmlOverflow: html.style.overflow,
+            bodyOverflow: body.style.overflow,
+            bodyPaddingRight: body.style.paddingRight,
+        };
+        // Compensate for the disappearing scrollbar so the page behind
+        // does not shift sideways on desktop.
+        const scrollbarWidth = window.innerWidth - html.clientWidth;
+        if (scrollbarWidth > 0) {
+            const current = parseFloat(window.getComputedStyle(body).paddingRight) || 0;
+            body.style.paddingRight = `${current + scrollbarWidth}px`;
+        }
+        html.style.overflow = "hidden";
+        body.style.overflow = "hidden";
+
+        closeRef.current?.focus();
+
+        const handleKey = (e) => {
+            if (e.key === "Escape") {
+                onClose();
+            } else if (e.key === "Tab") {
+                // The close button is the only focusable element in the
+                // dialog, so keep focus on it.
+                e.preventDefault();
+                closeRef.current?.focus();
+            }
+        };
+        window.addEventListener("keydown", handleKey);
+        return () => {
+            window.removeEventListener("keydown", handleKey);
+            html.style.overflow = prev.htmlOverflow;
+            body.style.overflow = prev.bodyOverflow;
+            body.style.paddingRight = prev.bodyPaddingRight;
+            if (previouslyFocused instanceof HTMLElement && document.contains(previouslyFocused)) {
+                previouslyFocused.focus();
+            }
+        };
+    }, [onClose]);
+
+    // Rendered through a portal on <body>: the projects section uses a
+    // transform for its scroll reveal, and a transformed ancestor turns
+    // position:fixed into section-relative positioning — which left the
+    // image centred far off-screen behind a blurred backdrop.
+    return createPortal(
+        <div
+            className="lightbox-overlay"
+            role="dialog"
+            aria-modal="true"
+            aria-label={title}
+            onClick={(e) => { if (e.target === e.currentTarget) onClose(); }}
+        >
+            <button
+                type="button"
+                ref={closeRef}
+                className="lightbox-close"
+                onClick={onClose}
+                aria-label={`Close ${title}`}
+            >
+                ✕
+            </button>
+            <img
+                src={image}
+                alt={title}
+                className="lightbox-img"
+                draggable={false}
+            />
+        </div>,
+        document.body
+    );
+}
+
 export default function Projects() {
     const [active, setActive] = useState("All");
     const sectionRef = useRef(null);
     const [sectionVisible, setSectionVisible] = useState(false);
     const [lightbox, setLightbox] = useState(null); // { image, title } | null
-
-    // Close lightbox on Escape key
-    useEffect(() => {
-        const handleKey = (e) => {
-            if (e.key === "Escape") setLightbox(null);
-        };
-        window.addEventListener("keydown", handleKey);
-        return () => window.removeEventListener("keydown", handleKey);
-    }, []);
+    const closeLightbox = useCallback(() => setLightbox(null), []);
 
     // Section-level fade-in from below
     useEffect(() => {
@@ -411,21 +483,11 @@ export default function Projects() {
 
             {/* ── Lightbox: click a design image to view it full size ── */}
             {lightbox && (
-                <div className="lightbox-overlay" role="dialog" aria-modal="true" aria-label={lightbox.title} onClick={() => setLightbox(null)}>
-                    <button
-                        className="lightbox-close"
-                        onClick={() => setLightbox(null)}
-                        aria-label="Close"
-                    >
-                        ✕
-                    </button>
-                    <img
-                        src={lightbox.image}
-                        alt={lightbox.title}
-                        className="lightbox-img"
-                        onClick={(e) => e.stopPropagation()}
-                    />
-                </div>
+                <Lightbox
+                    image={lightbox.image}
+                    title={lightbox.title}
+                    onClose={closeLightbox}
+                />
             )}
         </section>
     );
