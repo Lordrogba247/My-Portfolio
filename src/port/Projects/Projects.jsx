@@ -26,11 +26,11 @@ const PROJECTS = [
     {
         title: "Heroes College & Primary School",
         desc: "A fully responsive school landing site built for a Nigerian institution with campuses in Kwara State — covering admissions, about, and policy pages with smooth React Router navigation and a polished, professional finish.",
-        url: "https://heroes-school.vercel.app",
+        url: "https://www.heroescollegeandprimary.com.ng/",
         tags: ["React", "React Router", "CSS"],
         category: "Website",
         type: "dev",
-        liveUrl: "https://heroes-school.vercel.app",
+        liveUrl: "https://www.heroescollegeandprimary.com.ng/",
     },
     {
         title: "XNO: Restaurant, Lounge & Events Website",
