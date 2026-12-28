@@ -10,6 +10,7 @@ import mkCouture from "../../assets/design-project-7.jpg";
 import willow from "../../assets/design-project-8.jpg";
 import prettyCrown from "../../assets/design-project-11.png";
 import sisiPelebe from "../../assets/design-project-13.jpg";
+import glorylandCbt from "../../assets/gloryland-cbt-interface.svg";
 // Simplified to three top-level filters
 const FILTERS = ["All", "Website", "Design"];
 
@@ -40,6 +41,7 @@ const PROJECTS = [
         category: "Website",
         type: "dev",
         offline: true,
+        image: glorylandCbt,
         liveUrl: "https://github.com/Lordrogba247/gloryland-cbt",
     },
     {
@@ -291,16 +293,20 @@ function ProjectCard({ project, index, onImageClick }) {
                     </div>
                     <div className="proj-frame-wrap">
                         {project.offline ? (
-                            <div className="proj-offline">
-                                <span className="proj-offline-badge">Offline CBT</span>
-                                <p className="proj-offline-title">Gloryland CBT</p>
-                                <p className="proj-offline-text">Admin &amp; student exam flows, timed tests, shuffled questions and saved progress, built to run offline in school.</p>
-                                <div className="proj-offline-points">
-                                    <span>Timed exams</span>
-                                    <span>Question shuffle</span>
-                                    <span>Saved progress</span>
-                                </div>
-                            </div>
+                            <>
+                                <img
+                                    src={project.image}
+                                    alt={`${project.title} interface`}
+                                    className="proj-offline-img proj-design-img--clickable"
+                                    onClick={() => onImageClick(project.image, project.title)}
+                                    onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); onImageClick(project.image, project.title); } }}
+                                    role="button"
+                                    tabIndex={0}
+                                    aria-label={`View ${project.title} interface full size`}
+                                    loading="lazy"
+                                />
+                                <span className="proj-offline-badge proj-offline-badge--overlay">Offline CBT</span>
+                            </>
                         ) : !errored ? (
                             <>
                                 {!loaded && (
