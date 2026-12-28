@@ -46,7 +46,7 @@ const PROJECTS = [
     },
     {
         title: "Akinsub",
-        desc: "The previous website for Akinsub Nigeria Limited, an engineering company serving industrial and commercial projects, with services, projects, downloads and contact pages in a clean, responsive React build.",
+        desc: "A website for Akinsub Nigeria Limited, an engineering company serving industrial and commercial projects, with services, projects, downloads and contact pages in a clean, responsive React build.",
         url: "https://akinsub.vercel.app",
         tags: ["React", "JavaScript", "CSS"],
         category: "Website",
