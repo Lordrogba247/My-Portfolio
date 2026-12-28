@@ -45,6 +45,15 @@ const PROJECTS = [
         liveUrl: "https://github.com/Lordrogba247/gloryland-cbt",
     },
     {
+        title: "Akinsub",
+        desc: "The previous website for Akinsub Nigeria Limited, an engineering company serving industrial and commercial projects, with services, projects, downloads and contact pages in a clean, responsive React build.",
+        url: "https://akinsub.vercel.app",
+        tags: ["React", "JavaScript", "CSS"],
+        category: "Website",
+        type: "dev",
+        liveUrl: "https://akinsub.vercel.app",
+    },
+    {
         title: "XNO: Restaurant, Lounge & Events Website",
         desc: "A clean, fully responsive website for a restaurant, lounge and events venue, designed to showcase the menu, the space and upcoming events with a premium, inviting finish.",
         url: "https://xnotoronto.ca",
