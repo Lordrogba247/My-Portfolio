@@ -33,6 +33,16 @@ const PROJECTS = [
         liveUrl: "https://www.heroescollegeandprimary.com.ng/",
     },
     {
+        title: "Gloryland CBT: Offline Exam Platform",
+        desc: "An offline computer-based testing platform for school exams, with admin and student flows, scheduled tests, timed questions, per-student question shuffling, flagging for review and saved progress. It runs offline in the school, so there is no public live demo.",
+        url: "https://github.com/Lordrogba247/gloryland-cbt",
+        tags: ["React", "JavaScript", "CBT"],
+        category: "Website",
+        type: "dev",
+        offline: true,
+        liveUrl: "https://github.com/Lordrogba247/gloryland-cbt",
+    },
+    {
         title: "XNO: Restaurant, Lounge & Events Website",
         desc: "A clean, fully responsive website for a restaurant, lounge and events venue, designed to showcase the menu, the space and upcoming events with a premium, inviting finish.",
         url: "https://xnotoronto.ca",
@@ -277,10 +287,21 @@ function ProjectCard({ project, index, onImageClick }) {
                             <span className="browser-dot yellow" />
                             <span className="browser-dot green" />
                         </div>
-                        <span className="browser-url">{project.url.replace("https://", "")}</span>
+                        <span className="browser-url">{project.offline ? "Offline platform" : project.url.replace("https://", "")}</span>
                     </div>
                     <div className="proj-frame-wrap">
-                        {!errored ? (
+                        {project.offline ? (
+                            <div className="proj-offline">
+                                <span className="proj-offline-badge">Offline CBT</span>
+                                <p className="proj-offline-title">Gloryland CBT</p>
+                                <p className="proj-offline-text">Admin &amp; student exam flows, timed tests, shuffled questions and saved progress, built to run offline in school.</p>
+                                <div className="proj-offline-points">
+                                    <span>Timed exams</span>
+                                    <span>Question shuffle</span>
+                                    <span>Saved progress</span>
+                                </div>
+                            </div>
+                        ) : !errored ? (
                             <>
                                 {!loaded && (
                                     <div className="proj-skeleton">
@@ -325,7 +346,7 @@ function ProjectCard({ project, index, onImageClick }) {
                         target="_blank"
                         rel="noopener noreferrer"
                     >
-                        Live Site &gt;
+                        {project.offline ? "View on GitHub >" : "Live Site >"}
                     </a>
                 )}
             </div>

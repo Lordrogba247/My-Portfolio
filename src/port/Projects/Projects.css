@@ -576,3 +576,11 @@
     right: 10px;
   }
 }
+
+/* Offline project preview (no public live demo) */
+.proj-offline{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:10px;padding:26px;background:radial-gradient(circle at 85% 15%,rgba(245,130,31,.28),transparent 42%),linear-gradient(135deg,#2a1a0e,#180d06);color:#f7ead9;font-family:"Montserrat",sans-serif}
+.proj-offline-badge{font-size:.68rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#f5821f;border:1px solid rgba(245,130,31,.45);border-radius:999px;padding:5px 10px}
+.proj-offline-title{font-size:1.55rem;font-weight:800;line-height:1.1}
+.proj-offline-text{font-size:.86rem;line-height:1.55;color:#d8c3a5;max-width:34ch}
+.proj-offline-points{display:flex;flex-wrap:wrap;gap:7px}
+.proj-offline-points span{font-size:.7rem;font-weight:700;color:#f7ead9;background:rgba(245,130,31,.12);border:1px solid rgba(245,130,31,.25);border-radius:999px;padding:5px 9px}
